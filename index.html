@@ -61,8 +61,14 @@ li{margin:4px 0;font-size:15px}
 .cert div.t{padding:10px 12px}
 .cert b{font:600 13px/1.3 system-ui,sans-serif;display:block}
 .cert span{font:12px system-ui,sans-serif;color:var(--muted)}
-#lb{position:fixed;inset:0;background:rgba(5,12,28,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
-#lb img{max-width:100%;max-height:100%;border:3px solid #e3b84b;border-radius:8px;background:#fff}
+#lb{position:fixed;inset:0;background:rgba(5,12,28,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.lbbox{width:min(960px,100%);height:100%;max-height:760px;display:flex;flex-direction:column;background:var(--navy);border:2px solid #e3b84b;border-radius:12px;overflow:hidden}
+.lbbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;color:#fff;font:14px system-ui,sans-serif}
+.lbbar b{flex:1;min-width:180px}
+.lbbar a{color:#e3b84b}
+#lbf{flex:1;width:100%;border:0;background:#fff}
+.cyear{padding:10px 16px;background:var(--navy);color:#e3b84b;font:700 14px system-ui,sans-serif;letter-spacing:.08em}
+.cyear:first-child{border-radius:9px 9px 0 0}
 #competencies .card h3{margin:0 0 14px;color:var(--text)}
 #cfilter{width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:15px system-ui,sans-serif;margin-bottom:16px}
 .clist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px}
@@ -74,9 +80,6 @@ li{margin:4px 0;font-size:15px}
 .ct span{font:12px system-ui,sans-serif;color:var(--muted)}
 .view{font:600 13px system-ui,sans-serif;background:var(--navy);color:#e3b84b;border:1px solid var(--gold);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .view.off{background:none;color:var(--muted);border-color:var(--line);cursor:default}
-#lb{flex-direction:column;gap:14px}
-#lbm{color:#fff;font:15px system-ui,sans-serif;text-align:center}
-#lbm a{color:#e3b84b}
 footer{padding:32px 0 48px;border-top:2px solid var(--gold);background:var(--navy);color:#c9d6ee;font:14px system-ui,sans-serif}
 @media(max-width:700px){.heroflex{grid-template-columns:1fr}.photo{order:-1;max-width:220px}}
 .role{display:inline-block;background:var(--navy);color:#e3b84b;border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif;margin:0 0 18px}
@@ -113,7 +116,7 @@ h2 .ttlogo{display:block}
 <div class="stats">
 <div class="stat"><b>19+</b><span>years of professional service</span></div>
 <div class="stat"><b>6</b><span>featured projects</span></div>
-<div class="stat"><b>60</b><span>trainings &amp; certificates</span></div>
+<div class="stat"><b>77</b><span>trainings &amp; certificates</span></div>
 <div class="stat"><b>Black Belt</b><span>Lean Six Sigma</span></div>
 </div>
 </div></div>
@@ -215,7 +218,10 @@ h2 .ttlogo{display:block}
 </main>
 
 <footer><div class="wrap">© <span id="yr"></span> Liwayway Dela Cruz Castro. All rights reserved.</div></footer>
-<div id="lb"><img alt=""><div id="lbm"></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt"><div class="lbbox">
+<div class="lbbar"><b id="lbt"></b><a id="lbo" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="lbx" class="view">Close</button></div>
+<iframe id="lbf" title="Certificate preview" src="about:blank"></iframe>
+</div></div>
 
 <script>
 /* ================= EDIT HERE ================= */
@@ -228,69 +234,85 @@ var PROJECTS=[
 {tag:"Design",title:"Canva Design Portfolio",desc:"Posters, certificates, social media graphics and presentation designs created for engineering events and organizations.",url:""},
 {tag:"Livestream",title:"Livestreaming of JIL Oman Events",desc:"Live broadcast production for JIL Oman events, with recordings and replays for members who could not attend.",url:""}
 ];
-// 2) CERTIFICATES & TRAINING: one line each: [title, issuer, date, photo web address].
-//    Paste the web address of the photo between the last two quotation marks. Leave "" if there is no photo yet.
+// 2) CERTIFICATES & TRAINING: one line each: [date YYYY-MM-DD, title, Google Drive file ID], newest first.
 var CERTS=[
-["ASEAN Foundation Cybersecurity: Technical Prevention & Incident Response", "ASEAN Foundation", "Oct 29, 2026", ""],
-["5-day Cybersecurity Bootcamp", "Thinkcloudly", "Oct 2026", ""],
-["LTE Field Testing: Understanding Signals & Network Measurement", "Terra Hertz", "Aug 28, 2026", ""],
-["Strategic Planning in Open Distance eLearning (ODeL)", "UP Open University", "May 2, 2026", ""],
-["Artificial Intelligence (AI) for Social Impact", "ADBI Institute", "Apr 22, 2026", ""],
-["Career Boost with Power BI and AI", "Exodus Experts", "Apr 16, 2026", ""],
-["World Engineering Day 2026 Oman: 4th International Technical Conference", "PTC MENA Oman Affairs", "Apr 9, 2026", ""],
-["Data Analytics for Intelligent Robotics", "MRSP Pampanga", "Feb 21, 2026", ""],
-["6G Horizons and 5G Realities: Bridging the Next Wireless Frontier", "IECEP UAE Chapter", "Feb 15, 2026", ""],
-["Digital Public Infrastructure (DPI): Foundations, Applications, and Future Pathways", "ADBI Institute", "Jan 28, 2026", ""],
-["CSCSO Certified SME Cyber Security Officer", "EU Cyber Academy", "Jan 26, 2026", ""],
-["CRPO Certified Ransomware Protection Officer", "EU Cyber Academy", "Jan 25, 2026", ""],
-["Continuing Professional Development Advocacy and Responsive Engagement for Professionals (C.A.R.E.)", "Professional Regulation Commission", "Dec 2, 2025", ""],
-["ICpEP Sultanate Chapter Professional Programming Training (System Security & Python Programming)", "ICpEP", "Nov 29, 2025", ""],
-["5th International / 13th National ICpEP Convention and 2025 General Assembly", "ICpEP", "Nov 19–21, 2025", ""],
-["The Power of Professional Etiquette, Communication, Time Management and Teamwork in Multicultural Workplace", "", "Nov 11, 2025", ""],
-["Third Quality Day", "OAQHE", "Nov 10–11, 2025", ""],
-["Innovate and Connect: ICpEP Oman MiniCon 2025", "ICpEP Oman", "Nov 8, 2025", ""],
-["SMART Imaging Systems: Integrating AI and Computer Engineering in Modern Healthcare", "ICpEP-GCC", "Oct 18, 2025", ""],
-["Anticorruption and Sustainable Development: Introduction for Parliaments", "UNITAR / GOPAC / ROLACC", "Oct 14, 2025", ""],
-["World Class Achiever Award & Training", "", "Oct 14, 2025", ""],
-["Trust by Design: Embedding Data Governance into AI Risk Strategies, and AI and Data Governance: The Balancing Act", "ICpEP Qatar Chapter", "Oct 2025", ""],
-["Risk Analysis for Project Management", "UP Open University", "Sep 22 – Oct 13, 2025", ""],
-["Fundamentals of Marketing", "UP Open University", "Sep 20, 2025", ""],
-["Sustainable Finance and Digital Innovation", "Sigma Earth", "Sep 8, 2025", ""],
-["Sustainability Management", "Sigma Earth", "Sep 4, 2025", ""],
-["Software & IT Sustainability Programme", "Sigma Earth", "Sep 3, 2025", ""],
-["Creating Educational Materials Using PowToon", "UP Open University", "Jun 28, 2025", ""],
-["AI Essentials: Theory and Practice", "UP Open University", "Jun 19, 2025", ""],
-["Technology in Open Distance eLearning (ODeL)", "UP Open University", "Jun 2025", ""],
-["Business Analytics Concepts and Frameworks", "UP Open University", "2025", ""],
-["Power BI Certificate", "Anexas Europe", "2025", ""],
-["Scrum Project Manager Course", "SkillUP", "2025", ""],
-["Free Data Analyst Course", "SkillUP", "2025", ""],
-["Free Data Scientist Course", "SkillUP", "2025", ""],
-["Six Sigma Yellow Belt Certification", "", "2025", ""],
-["Six Sigma Green Belt Certification", "", "2025", ""],
-["Six Sigma Black Belt Certification", "", "2025", ""],
-["Six Sigma White Belt Certification", "", "2025", ""],
-["Data Governance", "DOH Academy", "Feb 2024", ""],
-["Getting the Full Value of Information Systems and eHealth Technologies", "DOH Academy", "Jan 14, 2024", ""],
-["Information Systems Auditing, Controls and Assurance", "Coursera", "2024", ""],
-["Data Management and Visualization", "Wesleyan University / Coursera", "2024", ""],
-["Create Charts and Dashboard using Google Sheets", "Coursera Project Network", "2024", ""],
-["Introduction to Generative AI", "Google Cloud Training", "2024", ""],
-["Mastering the Art of Public Speaking", "Ariva Academy", "Jul 5, 2023", ""],
-["Secure Your Future Day 2: Social Security and the Barangay", "UP Law Center - BLES Project", "May 13, 2023", ""],
-["How Paralegals Can Make a Difference in a Practice", "Ariva Academy", "May 3, 2023", ""],
-["Know Your Data Privacy Rights: Data Privacy Act of 2012", "National Privacy Commission & Amicus Paralegal Academy", "Mar 4, 2023", ""],
-["Paralegal Certification Seminar: English for Future Lawyers, Drafting of Legal Forms, Pleadings and Basic Court Procedure", "Villasis Law Center", "Dec 10–11, 2022", ""],
-["AI and Prompt Engineering: Amplifying Your Impact", "ICpEP Qatar Chapter", "Nov 29, 2025", ""],
-["Introduction to Sustainable Finance", "UNITAR / PAGE / GIZ", "Nov 18, 2025", ""],
-["Circular Economy Principles", "Sigma Earth", "Aug 28, 2025", ""],
-["Dive Deeper into GA4 Data and Reports", "Google", "May 21, 2025", ""],
-["Lean Six Sigma Artificial Intelligence (LSS AI) Belt", "", "", ""],
-["MSME Starter Camp: Business Registration and Invoicing & Bookkeeping Basics", "EC TAXPH", "Oct 11–12, 2025", ""],
-["Legal Office Administration", "Alison", "Oct 19, 2022", ""],
-["Managing the Company of the Future", "University of London / Coursera", "2024", ""],
-["The Local Government Unit Scorecard for Health", "DOH Academy", "Feb 14, 2024", ""],
-["Barangay Legislation in Motion: Ordinance and Resolution-Drafting", "UP Law Center - BLES Project", "Jul 30, 2022", ""],
+["2026-11-27", "TED-Ed Idea Workshop", "1Qu2tk3VVh9WmOjDIPnvUaNWJNcWgWYFI"],
+["2026-11-14", "Cybersecurity Project Manager Webinar (ThinkCloudly)", "1fVn3hTC-5YSiMa_0TbUrySlr699gw4F7"],
+["2026-11-06", "AI and Data Science Bootcamp (ThinkCloudly)", "1kaFlc9kbTev3nEf2XxTvBdeg2RGjfv6E"],
+["2026-10-29", "Technical Prevention and Incident Response (ASEAN)", "1kFgxyNjF31hJJroAubzVCSrt96OiWNH0"],
+["2026-10-17", "Cybersecurity Bootcamp (13-17 Oct, 5 CPE)", "17R-yaisEAGtDZo2dlRh5BN3PnELsmGgG"],
+["2026-08-28", "LTE Field Testing Webinar (Terra Hertz)", "1oX0NWdRLAQPN7yDHKdmaDMNoL56J5rST"],
+["2026-05-19", "Maintaining Training Facilities", "1lKlN2rfQU1LxfaIGmplJmmROAo-1nklv"],
+["2026-05-19", "Conducting Competency Assessment", "1P2OTLhk5kBFbM_egKZnwd-JhJIayx4DN"],
+["2026-05-12", "MS Excel for Real World Office Productivity", "1gD0cv_lFVCAgVWPVLhGEgsoqzgMiMSjV"],
+["2026-05-02", "Strategic Planning in Open Distance eLearning (UP Open University)", "17wS8DHgyBzY7wHa7UtCwc1-hJc_m4mXD"],
+["2026-04-30", "Introduction to Microsoft 365 Copilot (Microsoft Learn)", "1Y9ulo0oGPqG_spJDVZeVtP9h-1hKyiD3"],
+["2026-04-22", "Artificial Intelligence (AI) for Social Impact (ADBI)", "1zNfzj7BO8tOhHzJgqRcEsf4zTxASauc_"],
+["2026-04-16", "Career Boost with Power BI and AI", "1KffyMwAVxTpy8tLV-F-MuqMdqiIv_0dK"],
+["2026-04-09", "World Engineering Day 2026 Oman (Appreciation)", "1TrhN_q3p79i8WHk4YWNcNKp4dorts27N"],
+["2026-03-21", "ICpEP International Symposium 2026: Fifth Industrial Revolution (4 CPD hours)", "17jAVJsu9W5J8iNBL-cCDrn_8eICWGV-W"],
+["2026-03-15", "Discover Data Analysis (Microsoft Learn)", "1mH8kwXIOffKOOWYfy-a3kZzcwCltGU5R"],
+["2026-02-21", "Data Analytics for Intelligent Robotics (MRSP)", "1-TTFAT2tyEtYETmpUgXfpRU8sQJC7FXc"],
+["2026-02-15", "IECEP UAE 2nd Technical Webinar: 6G Horizons and 5G Realities", "14OuzRceG4IfeEHWmY_Qdq7D960McTNQW"],
+["2026-01-28", "Digital Public Infrastructure: Foundations, Applications, Future Pathways (ADBI)", "1vEiX4tPCCJuAH4gIuKdmi538BcCFtx2C"],
+["2026-01-26", "CSCSO Certified SME Cyber Security Officer (EU Cyber Academy)", "1gS_yzcG8OM9dfS52l1Hlr3vOMeA5mUn9"],
+["2026-01-25", "CRPO Certified Ransomware Protection Officer (EU Cyber Academy)", "1MBrPlRo-ess5Mw5hQCixJZQqy_o5m2Qy"],
+["2025-12-23", "CARE for Professionals Webinar (PRC CAR)", "1Tb_OYptXrz-ebW_sGXR2j1K6XSSEKsZr"],
+["2025-11-29", "AI and Prompt Engineering Webinar (ICpEP Qatar)", "1-toOXbwXNLU4qUaRvnTx6gt3AlFRs9xZ"],
+["2025-11-21", "5th International and 13th National ICpEP Convention", "10rycFr_U1B-Ahsyzuiqp_zRhEdWCaqz3"],
+["2025-11-18", "Introduction to Sustainable Finance (GIZ PAGE)", "1vjYRpjD6jNawGW_d0QaSU03xVugeTzvx"],
+["2025-11-11", "The Power of Professional Etiquette (Talisik Oman Webinar, 1 CPD hour)", "1NKUQaw_sT5x6Ihr4SN8iCHbta1QKps1i"],
+["2025-11-11", "Professional Etiquette Workshop (UTAS Shinas)", "1_4nYlnl3NDPQnRrgNQFmXdBPCSDS75aX"],
+["2025-11-11", "Third Quality Day (OAQHE)", "1Muhhxwzr7SMVbaoAaH-Z6i44HdRR_y1O"],
+["2025-11-08", "ICpEP Oman MiniCon 2025 (Moderator / Emcee)", "1cfN5hCabx2pSNujYfGR6vWmK5ANQMrLz"],
+["2025-11-08", "ICpEP Oman MiniCon 2025 (Participation)", "1HuwXeudeubZ0tTcRkoJ8YCGyJw0mTuop"],
+["2025-10-18", "SMART Imaging Systems webinar (Technical Facilitator)", "11YVnok4K9N7JHqgcSRzRMBxLdIfSMHoI"],
+["2025-10-18", "SMART Imaging Systems webinar (Participation)", "1LKVTIgbi3-0mEz0qsQrlVTZiqQR_L0C7"],
+["2025-10-14", "Anticorruption and Sustainable Development (UNITAR Participation)", "1RlUuXY-9bfQVMO3rhJX3o7HJvU6UQMBS"],
+["2025-10-14", "Anticorruption and Sustainable Development (UNITAR Completion)", "1-NmiEhbZ55MjjYhx5hPn9GvdbBNORPxm"],
+["2025-10-14", "Risk Analysis for Project Management (UPOU)", "1-VgmiVm6WBWaKfPcYyGwpgrLZaK1ILOv"],
+["2025-10-12", "MSME Starter Camp Day 2 Invoicing and Bookkeeping", "14OG0KJGGH4TNIO8Va1HRZfDPt1_-uUBm"],
+["2025-10-11", "MSME Starter Camp Day 1 Business Registration", "1txvpeoHYKeJB8QrvmTnSqwQ1KjWKOgma"],
+["2025-09-30", "Fundamentals of Marketing (UPOU)", "1ztxNho_Pc1oNx4YkI6dhPuh3A-C_HxM2"],
+["2025-09-10", "Education Sector Sustainability Programme (Sigma Earth)", "1I4aCB1QQODm0W7zDmCDx8PVXw0rwacgP"],
+["2025-09-08", "Sustainable Finance and Digital Innovation (Sigma Earth)", "1iurMTnWmFmDr5QipEpH1WTIl9pVFFa0q"],
+["2025-09-06", "Trust by Design 1st Webinar Session (ICpEP Qatar)", "1eFBg7bKQam3gG4U1ScvV7XnGoRNb-1vx"],
+["2025-09-06", "Trust by Design (ICpEP Qatar with ICpEP GCC)", "18Bi0Ok2Qiejl54OiIduMNStsYYSviGrw"],
+["2025-09-04", "Sustainability Management (Sigma Earth)", "1yyYIbN6r6E2wExZBrEntcXHatYXTlUUb"],
+["2025-09-03", "Software and IT Sustainability Programme (Sigma Earth)", "1kHXr3kJz8UwWi_mBeM65s7xcV_sgC99A"],
+["2025-08-28", "Circular Economy Principles (Sigma Earth)", "1uRBJkWcu9EL_MD31YTbsLWc21MzCWcbF"],
+["2025-08-27", "Get Started Building with Power BI (Microsoft Learn)", "1TsNwFaLLNXT5Zq-IKJQMjdmX8CfiSkyD"],
+["2025-08-26", "Free Project Manager Course (SkillUp)", "1AHdQku6pPap97MGFRsZszhJ7KHnGXobg"],
+["2025-08-25", "Free Data Scientist Course (SkillUp)", "1H04rPMDiKxlRRQSVYsXK4ldP1CUkDdoB"],
+["2025-08-25", "Free Data Analyst Course (SkillUp)", "15ANk7oRIU6Rn2DOWi_unZn0_sVqSsMs7"],
+["2025-08-16", "Cloud Computing: Transforming the Digital Landscape (Technical Facilitator)", "1Dq6JCU89q8HgM7wbFUXDBAzK0hkfMVjn"],
+["2025-08-06", "Power BI Introduction Training (Anexas Europe)", "1-dcl8_96GoIhIPvwZjNVJEjuvGCQ9Nc0"],
+["2025-06-28", "Creating Educational Materials Using PowToon (UPOU)", "1uo-Mh4iuyP8Ub-1qXKdGyrfKhD1u5PKk"],
+["2025-06-19", "AI Essentials: Theory and Practice (UP Open University)", "1UBtC1QpaJjYEhIUjexkor8aV74Wz05Ko"],
+["2025-06-07", "Technology in Open Distance eLearning (UPOU)", "15fw0FC8f5RW4VSUlO1OyQQYSkr25Mw_-"],
+["2025-05-31", "Business Analytics Concepts and Frameworks (UPOU)", "13BImf5H87ztGkqvC17sgQKVjXgbv2nUY"],
+["2025-05-21", "Dive Deeper into GA4 Data and Reports", "1XRxsCEg7YGxVEMklumHkcSnon8zLLT0Y"],
+["2024-10-05", "Lean Six Sigma AI Belt", "16JyRRQdQ1Ihh_9F77XaVTkCGRRxBTs0L"],
+["2024-08-27", "Lean Six Sigma Black Belt", "1YgSuCVG9drJP06-1lQk44ZYtLtOD04v4"],
+["2024-08-06", "Lean Six Sigma Green Belt", "1X6OmxglgEu2vJ10W_8_oKPsHDTB2UCyY"],
+["2024-08-06", "Lean Six Sigma Yellow Belt", "1lMXUFRCqzPWZUA5h4IHOvqXyj-tBdYFh"],
+["2024-07-31", "Lean Six Sigma White Belt", "1_L3bo-Kdew9ec0hvJGVgTNz9JW6uHn9g"],
+["2024-02-23", "Managing the Company of the Future (University of London)", "1yZO0VMQEVktjGO40lfQxOLuUNEJZvsyX"],
+["2024-02-14", "Data Governance (DOH Academy, 7 hours)", "1DG9nRAZXhhNNKffQk8Yg2-Y12_GWI_Yk"],
+["2024-02-14", "LGU Scorecard for Health (DOH Academy)", "1YJ59chipQZK4D9puX8Q4FKwo8xt2Q6w3"],
+["2024-02-14", "Information Systems and eHealth Technologies (DOH Academy)", "1dwAHr0TxnI_kyZih-pKr7UlW0r50gONn"],
+["2024-02-07", "Data Management and Visualization (Wesleyan / Coursera)", "1d627qjRRB6RbmtA1_8Lnaxnd56l21Vfs"],
+["2024-01-22", "Information Systems Auditing, Controls and Assurance (HKUST / Coursera)", "1kc-iMljxieF_EW5fQh3zXCFEdJPJT2T4"],
+["2024-01-18", "Introduction to Generative AI (Google Cloud)", "1Vitr7RQiqWKFfzlHUgE67Pxi6pfKv75F"],
+["2024-01-18", "Charts and Dashboard using Google Sheets (Coursera)", "1oqm6LOYaJdjCK6WNs5hFuH_g54YLrcaU"],
+["2023-09-10", "Navigate Finance and Operations Apps (Microsoft Learn)", "1Bt_sAYfwRsWotLUQvtcdhlvX6FFBMGoN"],
+["2023-07-05", "Mastering the Art of Public Speaking (Ariva)", "197M6kgi7ybo8SgOo9m8BhA3Nl58mmfZW"],
+["2023-05-13", "Importance of Social Security (UP Law Center)", "1ETwIu3ROThVgNGetrokXyx7-uSM7hOzN"],
+["2023-05-03", "How Paralegals Can Make a Difference (Ariva)", "1OXrGZpyIYl2JWu3hln9gcP6gP8RIfVrX"],
+["2023-03-04", "Know Your Data Privacy Rights (NPC and Amicus)", "16kxFX1aIXQLNPCplZnZyeDz-BUOSx7Vk"],
+["2022-12-11", "Paralegal Certification Seminar (Villasis Law Center)", "1mdy1N2aQXmJGTa1HqzqoukiheBPk1L8x"],
+["2022-10-19", "Legal Office Administration (Alison)", "1txI8_czpAigEefHanDKfhG3Gqt8UPEz6"],
+["2022-07-30", "Barangay Legislation in Motion (UP Law Center)", "1MggTNLHyqGlGYN1vqszB7C1AIr6yGVOR"]
 ];
 /* ============================================== */
 
@@ -305,30 +327,37 @@ PROJECTS.forEach(function(p){
  else{a.className="visit off";a.textContent="Link coming soon";}
  g.appendChild(c);
 });
-var lb=$("lb"),lbi=lb.querySelector("img"),lbm=$("lbm");
-function closeLb(){lb.style.display="none";lbi.removeAttribute("src");lbm.textContent=""}
-lb.onclick=closeLb;
+var lb=$("lb"),lbf=$("lbf"),lbt=$("lbt"),lbo=$("lbo"),last=null;
+function closeLb(){if(lb.style.display!=="flex")return;lb.style.display="none";lbf.src="about:blank";document.body.style.overflow="";if(last)last.focus()}
+$("lbx").onclick=closeLb;
+lb.onclick=function(e){if(e.target===lb)closeLb()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
-function openCert(t,u){
- lbm.textContent="";lbi.style.display="block";lbi.alt=t;
- lbi.onerror=function(){lbi.style.display="none";lbm.textContent="This photo could not be shown here. ";var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Open certificate in a new tab";lbm.appendChild(a)};
- lbi.src=u;lb.style.display="flex";
+function openCert(t,id,btn){
+ last=btn;lbt.textContent=t;lbo.href="https://drive.google.com/file/d/"+id+"/view";
+ lbf.src="https://drive.google.com/file/d/"+id+"/preview";lb.style.display="flex";document.body.style.overflow="hidden";$("lbx").focus();
 }
-var cl=$("certs-list");
+var cl=$("certs-list"),MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],year="";
 CERTS.forEach(function(x,i){
- var li=document.createElement("li");li.className="crow";li.dataset.s=(x[0]+" "+x[1]+" "+x[2]).toLowerCase();
+ var d=x[0].split("-"),date=MON[d[1]-1]+" "+(+d[2])+", "+d[0];
+ if(d[0]!==year){year=d[0];var h=document.createElement("li");h.className="cyear";h.textContent=year;cl.appendChild(h)}
+ var li=document.createElement("li");li.className="crow";li.dataset.s=(x[1]+" "+date).toLowerCase();
  var n=document.createElement("span");n.className="num";n.textContent=i+1;
  var m=document.createElement("div");m.className="ct";
- var b=document.createElement("b");b.textContent=x[0];
- var s=document.createElement("span");s.textContent=[x[1],x[2]].filter(Boolean).join(" \u00B7 ");
+ var b=document.createElement("b");b.textContent=x[1];
+ var s=document.createElement("span");s.textContent=date;
  m.appendChild(b);m.appendChild(s);
- var a=document.createElement(x[3]?"button":"span");
- if(x[3]){a.type="button";a.className="view";a.textContent="View certificate";a.onclick=function(){openCert(x[0],x[3])}}
- else{a.className="view off";a.textContent="Photo not added"}
+ var a=document.createElement("button");a.type="button";a.className="view";a.textContent="View certificate";
+ a.setAttribute("aria-label","View certificate: "+x[1]);a.onclick=function(){openCert(x[1],x[2],a)};
  li.appendChild(n);li.appendChild(m);li.appendChild(a);cl.appendChild(li);
 });
-$("certs-count").textContent=CERTS.length+" certificates and trainings. Select View certificate to see the photo.";
-$("cfilter").addEventListener("input",function(){var q=this.value.toLowerCase().trim();Array.prototype.forEach.call(cl.children,function(li){li.style.display=li.dataset.s.indexOf(q)>-1?"":"none"})});
+$("certs-count").textContent=CERTS.length+" training certificates, newest first. Select View certificate to verify the original document.";
+$("cfilter").addEventListener("input",function(){
+ var q=this.value.toLowerCase().trim(),head=null;
+ Array.prototype.forEach.call(cl.children,function(li){
+  if(li.className==="cyear"){head=li;li.style.display="none";return}
+  var on=li.dataset.s.indexOf(q)>-1;li.style.display=on?"":"none";if(on&&head)head.style.display="";
+ });
+});
 $("yr").textContent=new Date().getFullYear();
 // Play only one video at a time.
 document.addEventListener("play",function(e){Array.prototype.forEach.call(document.querySelectorAll("video"),function(v){if(v!==e.target)v.pause()})},true);
